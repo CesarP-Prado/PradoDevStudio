@@ -1,0 +1,22 @@
+{
+  "name": "prado-dev-studio-platform",
+  "version": "1.0.0",
+  "description": "Plataforma web de gestión de proyectos, cotizaciones inteligentes con memoización TTL y tablero de calidad ISO/IEC 25010 para Prado Dev Studio.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "prado-dev-studio",
+    "clean-architecture",
+    "iso-25010",
+    "quality-engineering",
+    "nodejs"
+  ],
+  "author": "Cesar Enrique Prado Prado",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

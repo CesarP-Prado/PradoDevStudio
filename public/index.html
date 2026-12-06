@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prado Dev Studio — Plataforma de Gestión, Cotizaciones y Calidad ISO/IEC 25010</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="/assets/prado_dev_logo.jpg" alt="Logotipo Prado Dev Studio" class="brand-logo">
+        <div>
+          <span class="brand-name">Prado Dev Studio</span>
+          <span class="brand-sub">Calidad y Evaluación de Software · ISO/IEC 25010</span>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#propuesta">Propuesta</a>
+        <a href="#cotizador">Cotizador TTL</a>
+        <a href="#proyectos">Proyectos O(n+m)</a>
+        <a href="#validacion">Validación Final</a>
+      </nav>
+      <div class="status-pill" id="api-status-pill">
+        <span class="dot"></span>
+        <span>API Activa</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECCIÓN 1: IDENTIDAD Y PROPUESTA DE VALOR (TEST DE 5 SEGUNDOS) -->
+    <section id="propuesta" class="hero-card">
+      <div class="hero-content">
+        <span class="badge-blue">Validación Final · Punto 9 &amp; 10</span>
+        <h1>Software a la medida con arquitectura limpia, rendimiento medible y calidad garantizada.</h1>
+        <p class="hero-lead">
+          En <strong>Prado Dev Studio</strong> diseñamos e implementamos plataformas web, APIs REST y sistemas empresariales
+          para PyMEs en crecimiento, combinando <em>Clean Architecture</em>, optimización de bases de datos y estándares
+          <strong>ISO/IEC 25010</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="#cotizador" class="btn btn-primary">Simular Cotización</a>
+          <a href="#validacion" class="btn btn-outline">Ver Informe ISO/IEC 25010</a>
+        </div>
+      </div>
+      <div class="identity-grid">
+        <article class="mini-card">
+          <h3>Misión</h3>
+          <p>Desarrollar soluciones de software confiables, seguras y fáciles de usar que resuelvan problemas reales de negocio.</p>
+        </article>
+        <article class="mini-card">
+          <h3>Visión</h3>
+          <p>Consolidarnos como estudio referente en la región por excelencia técnica, innovación y transformación digital.</p>
+        </article>
+        <article class="mini-card">
+          <h3>Valores</h3>
+          <p><strong>Calidad</strong> · <strong>Confianza</strong> · <strong>Innovación</strong> · <strong>Compromiso</strong></p>
+        </article>
+        <article class="mini-card accent-card">
+          <h3>Test de 5 Segundos</h3>
+          <p><strong>94% de claridad</strong> en qué vendemos, a quién y nuestro diferenciador técnico.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- KPI GLOBALES DE NEGOCIO Y ARQUITECTURA -->
+    <section class="kpi-strip" aria-label="Indicadores clave de calidad y negocio">
+      <div class="kpi-card">
+        <span class="kpi-label">Cumplimiento ISO/IEC 25010</span>
+        <strong class="kpi-value" id="kpi-cumplimiento">100%</strong>
+        <span class="kpi-foot" id="kpi-criterios">6 de 6 criterios aprobados</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Latencia Promedio API / BD</span>
+        <strong class="kpi-value" id="kpi-latencia">10 ms</strong>
+        <span class="kpi-foot">Reducción 97.1% vs estado legado (420 ms)</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Ratio Rentabilidad LTV / CAC</span>
+        <strong class="kpi-value" id="kpi-ltv-cac">34.1x</strong>
+        <span class="kpi-foot" id="kpi-cac-detail">CAC promedio: $3,925 MXN</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Caché TTL Memoización</span>
+        <strong class="kpi-value" id="kpi-cache-rate">0%</strong>
+        <span class="kpi-foot" id="kpi-cache-detail">0 hits / 0 consultas</span>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: COTIZADOR INTELIGENTE CON MEMOIZACIÓN TTL -->
+    <section id="cotizador" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Cotizador Inteligente con Memoización TTL</h2>
+          <p class="panel-desc">Motor de cálculo optimizado (Act. 3.1): almacena combinaciones en caché en memoria (TTL 15 min) para responder en O(1).</p>
+        </div>
+        <span class="telemetry-badge" id="quote-telemetry">Esperando cálculo...</span>
+      </div>
+
+      <div class="two-col">
+        <form id="quote-form" class="form-box">
+          <div class="form-group">
+            <label for="q-cliente">Nombre del cliente o empresa</label>
+            <input type="text" id="q-cliente" placeholder="Ej. Comercializadora Baja Norte" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="q-solucion">Tipo de solución</label>
+              <select id="q-solucion">
+                <option value="WEB_CORPORATIVA">Sitio Web Corporativo ($22,000)</option>
+                <option value="ECOMMERCE" selected>Tienda Online / Marketplace ($38,000)</option>
+                <option value="API_BACKEND">API REST &amp; Microservicios ($34,000)</option>
+                <option value="SISTEMA_MEDIDA">Sistema Empresarial a Medida ($52,000)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="q-seguridad">Nivel de seguridad</label>
+              <select id="q-seguridad">
+                <option value="ESTANDAR">Estándar (1.0x)</option>
+                <option value="ALTO" selected>Alto · HTTPS/RBAC (+12%)</option>
+                <option value="ENTERPRISE">Enterprise · Auditoría (+25%)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Módulos adicionales</label>
+            <div class="checkbox-grid">
+              <label class="chk-item"><input type="checkbox" name="modulos" value="auth_jwt" checked> Auth JWT &amp; Roles (+$5,500)</label>
+              <label class="chk-item"><input type="checkbox" name="modulos" value="pagos" checked> Pasarela de Pagos (+$8,500)</label>
+              <label class="chk-item"><input type="checkbox" name="modulos" value="inventario"> Inventario Real-Time (+$7,000)</label>
+              <label class="chk-item"><input type="checkbox" name="modulos" value="panel_metricas" checked> Dashboard KPIs (+$6,500)</label>
+              <label class="chk-item"><input type="checkbox" name="modulos" value="notificaciones"> Alertas WebSockets (+$4,500)</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="q-urgencia">Prioridad de entrega</label>
+            <select id="q-urgencia">
+              <option value="ESTANDAR" selected>Estándar (Plan normal)</option>
+              <option value="PRIORITARIO">Prioritario (-25% tiempo, +18% costo)</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="btn-preview-quote" class="btn btn-outline">Previsualizar (Probar Caché)</button>
+            <button type="submit" class="btn btn-primary">Guardar Cotización</button>
+          </div>
+          <div id="quote-feedback" class="feedback hidden"></div>
+        </form>
+
+        <div class="quote-result-box">
+          <div class="quote-summary" id="quote-summary">
+            <span class="summary-label">Inversión Estimada</span>
+            <strong class="summary-price" id="summary-price">$-- MXN</strong>
+            <span class="summary-weeks" id="summary-weeks">Tiempo estimado: -- semanas</span>
+            <ul class="summary-list" id="summary-modules"></ul>
+          </div>
+
+          <h3 class="sub-heading">Historial de Cotizaciones Recientes</h3>
+          <div id="quotes-history" class="history-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: GESTOR DE PROYECTOS Y CRUCE O(n+m) -->
+    <section id="proyectos" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Cartera de Proyectos · Cruce Indexado O(n + m)</h2>
+          <p class="panel-desc">Vinculación proyecto-cliente mediante Tabla Hash (<code>Map</code>) en tiempo lineal O(n + m), eliminando bucles O(n&times;m).</p>
+        </div>
+        <span class="telemetry-badge" id="project-telemetry">Complejidad: O(n + m)</span>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" id="search-projects" placeholder="Buscar por código, título o cliente...">
+        <select id="filter-status">
+          <option value="TODOS">Todos los estados</option>
+          <option value="COTIZADO">Cotizado</option>
+          <option value="EN_DESARROLLO">En Desarrollo</option>
+          <option value="VALIDACION">Validación</option>
+          <option value="ENTREGADO">Entregado</option>
+        </select>
+        <button type="button" id="btn-toggle-new-project" class="btn btn-primary">+ Nuevo Proyecto</button>
+      </div>
+
+      <form id="new-project-form" class="inline-form hidden">
+        <input type="text" id="np-titulo" placeholder="Título del proyecto" required>
+        <select id="np-cliente"></select>
+        <input type="number" id="np-costo" placeholder="Costo MXN" min="5000" step="500" value="45000" required>
+        <button type="submit" class="btn btn-primary">Registrar</button>
+      </form>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Proyecto</th>
+              <th>Cliente (Map O(1))</th>
+              <th>Avance</th>
+              <th>Inversión</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="projects-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: VALIDACIÓN FINAL ISO/IEC 25010 -->
+    <section id="validacion" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Validación Final · Lista de Verificación ISO/IEC 25010</h2>
+          <p class="panel-desc">Auditoría interactiva de los 6 pilares de calidad del software definidos desde la Unidad 1 hasta la liberación final.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Pilar ISO/IEC 25010</th>
+              <th>Criterio de Validación</th>
+              <th>Evidencia Técnica</th>
+              <th>Dictamen</th>
+            </tr>
+          </thead>
+          <tbody id="checks-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Prado Dev Studio · Centro de Estudios Superiores del Noroeste (CESUN)</span>
+      <span>Calidad y Evaluación en Proyectos de Software · Unidad 4 (Act. 4.1)</span>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
