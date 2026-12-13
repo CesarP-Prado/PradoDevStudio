@@ -5,7 +5,31 @@ function escapeText(value) {
   return String(value ?? '');
 }
 
+let useStaticMode = false;
+
+async function detectRuntimeMode() {
+  try {
+    const res = await fetch('/api/health', { cache: 'no-store' });
+    if (res.ok) {
+      const ct = res.headers.get('content-type') || '';
+      if (ct.includes('application/json')) {
+        useStaticMode = false;
+        return;
+      }
+    }
+  } catch (_) { /* Fallback a modo estático */ }
+
+  useStaticMode = true;
+  const pill = document.getElementById('api-status-pill');
+  if (pill) {
+    pill.innerHTML = '<span class="dot"></span><span>GitHub Pages · Demo</span>';
+  }
+}
+
 async function apiFetch(url, options = {}) {
+  if (useStaticMode && window.StaticBackendAdapter) {
+    return window.StaticBackendAdapter.handle(url, options);
+  }
   const res = await fetch(url, {
     headers: { 'Content-Type': 'application/json' },
     ...options
@@ -228,6 +252,7 @@ async function loadMetrics() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  await detectRuntimeMode();
   document.getElementById('btn-preview-quote').addEventListener('click', previewQuote);
 
   document.getElementById('quote-form').addEventListener('submit', async (e) => {

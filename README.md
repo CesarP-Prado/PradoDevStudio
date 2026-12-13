@@ -5,7 +5,9 @@
 > **Asignatura:** Calidad y Evaluación en Proyectos de Software  
 > **Profesor:** Luis Alfonso Gaxiola Vega  
 > **Alumno:** Cesar Enrique Prado Prado (Matrícula: `2402230132`)  
-> **Grupo:** `08IDESVA` | **Cuatrimestre:** Octavo | **Unidad:** Unidad 4 (`Act. 4.1 AVANCE 1`)
+> **Grupo:** `08IDESVA` | **Cuatrimestre:** Octavo | **Unidad:** Unidad 4 (`Act. 4.1 AVANCE 1`)  
+> **Demo en Vivo (GitHub Pages):** https://cesarp-prado.github.io/PradoDevStudio/  
+> **Repositorio:** https://github.com/CesarP-Prado/PradoDevStudio.git
 
 ---
 
@@ -61,8 +63,8 @@ Prado_Dev_Studio_App/
 
 ### Iniciar la aplicación
 ```bash
-git clone https://github.com/CesarP-Prado/Artesanal-Marketplace.git
-cd Artesanal-Marketplace
+git clone https://github.com/CesarP-Prado/PradoDevStudio.git
+cd PradoDevStudio
 npm start
 ```
 Luego abre en tu navegador: **http://localhost:3000**
